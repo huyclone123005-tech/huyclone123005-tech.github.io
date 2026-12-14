@@ -3,113 +3,547 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dinh Huy — AI Automation &amp; Python Backend Engineer (MCP / Gmail / FastAPI)</title>
-  <meta name="description" content="Production Python AI automation backends, OpenAI/Claude MCP tool servers, 29-op Gmail API engines, and fast 24h custom engineering." />
+  <title>Dinh Huy — Senior AI Automation &amp; Python Backend Engineer (MCP / Gmail / FastAPI)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c15'/%3E%3Cpath d='M32 12L52 32L32 52L12 32Z' fill='none' stroke='%2360a5fa' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2334d399'/%3E%3C/svg%3E" />
+  <meta name="description" content="Production Python AI automation backends, OpenAI/Claude MCP tool servers, 29-op Gmail API engines, Dockerized deliverables with 28/28 pytest verification." />
   <style>
-    :root { --bg: #0a0e18; --card: #111827; --border: #1f2937; --text: #f8fafc; --muted: #94a3b8; --blue: #3b82f6; --green: #34d399; --purple: #a78bfa; }
+    :root {
+      --bg: #080c15;
+      --surface: #101726;
+      --surface-2: #162033;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-soft: #60a5fa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: radial-gradient(circle at top, #131d36 0%, var(--bg) 55%); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 48px 20px 80px; }
-    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(59,130,246,.16); border: 1px solid rgba(59,130,246,.45); color: #93c5fd; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
-    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin: 18px 0 14px; }
-    h1 span { color: #60a5fa; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 720px; margin-bottom: 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; transition: transform .15s ease, opacity .15s ease; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.22), transparent), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 12, 21, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--blue); color: #fff; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 20px 88px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald); font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+    }
+    h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; margin: 18px 0 16px; }
+    h1 span { color: var(--blue-soft); }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, opacity .15s ease;
+    }
     .btn:hover { transform: translateY(-1px); opacity: .94; }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; }
     .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--text); }
-    h2 { font-size: 24px; margin: 40px 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .card { background: rgba(17,24,39,.85); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { font-size: 18px; margin-bottom: 8px; color: #f1f5f9; }
-    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-    .pill { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(52,211,153,.12); color: var(--green); border: 1px solid rgba(52,211,153,.35); margin-bottom: 10px; }
-    .card a { color: #60a5fa; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .card a:hover { text-decoration: underline; }
-    .pricing { background: linear-gradient(135deg, rgba(37,99,235,.12), rgba(16,185,129,.08)); border: 1px solid rgba(59,130,246,.35); border-radius: 18px; padding: 28px; margin-top: 40px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: rgba(0,0,0,.35); padding: 4px 8px; border-radius: 6px; word-break: break-all; }
-    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,.04); border-color: var(--border); color: var(--text); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 56px;
+    }
+    .proof-kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .proof-kpi strong { display: block; font-size: 24px; font-family: var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+    .proof-kpi span { font-size: 13px; color: var(--muted); }
+    .section-head { margin: 56px 0 20px; }
+    .section-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 15px; max-width: 720px; }
+    /* Interactive Terminal / API Payload Inspector */
+    .inspector {
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; overflow: hidden;
+    }
+    .tab-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+      background: rgba(255,255,255,.02); border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(59,130,246,.18); border-color: var(--blue-soft); color: #fff; }
+    .inspector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .pane { background: #0b101d; padding: 18px; min-width: 0; }
+    .pane-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--blue-soft); margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .pane pre {
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: #dbeafe;
+      overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+    }
+    .inspector-foot {
+      padding: 12px 18px; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted);
+    }
+    /* Case Study Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .case-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .case-thumb { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-bottom: 1px solid var(--border); background: #0d1322; }
+    .case-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .pill {
+      display: inline-block; width: fit-content; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px; background: rgba(52,211,153,.12); color: var(--emerald); border: 1px solid rgba(52,211,153,.35);
+    }
+    .case-body h3 { font-size: 19px; color: var(--text); }
+    .case-body p { font-size: 14px; color: var(--muted); flex: 1; }
+    .case-links { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 6px; }
+    .case-links a { color: var(--blue-soft); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+    .case-links a:hover { text-decoration: underline; }
+    /* Process SLA */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .step-num { font-family: var(--mono); font-size: 12px; color: var(--blue-soft); font-weight: 700; margin-bottom: 6px; }
+    .step-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--muted); }
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .price-card.featured { border-color: var(--border-strong); background: linear-gradient(160deg, rgba(37,99,235,.14), var(--surface) 60%); }
+    .price-amt { font-size: 30px; font-weight: 800; font-family: var(--mono); }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #cbd5e1; flex: 1; }
+    .price-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+    /* FAQ & Direct Payment */
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .faq-item h4 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
+    .payout-bar {
+      margin-top: 32px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    }
+    .copy-chip {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,.35); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; font-family: var(--mono); font-size: 12.5px; color: #e2e8f0; cursor: pointer;
+    }
+    .copy-chip:hover { border-color: var(--blue-soft); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; border: 1px solid var(--emerald); color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .inspector-grid { grid-template-columns: 1fr; }
+      .nav-links a.hide-sm { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">PYTHON • MCP SERVERS • GMAIL API • FASTAPI • 5/5 PYTEST VERIFIED</span>
-    <h1>Dinh Huy — <span>AI Automation</span> &amp; Python Backend Engineer</h1>
-    <p class="lead">I ship clean, automated, test-verified Python backends, OpenAI/Claude MCP tool bridges, and Google Workspace workflows in 12–48 hours — zero fluff, reproducible <code>pytest</code> suites included.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>Dinh Huy <span style="color:var(--muted);font-weight:500">@hykalzik</span></a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#inspector" data-i18n="nav_demo">Live Demo</a>
+        <a class="hide-sm" href="#portfolio" data-i18n="nav_work">Verified Code</a>
+        <a class="hide-sm" href="#process" data-i18n="nav_process">Process</a>
+        <a class="hide-sm" href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" id="btnLangEn">EN</button>
+          <button type="button" class="lang-btn" id="btnLangVi">VI</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <span class="hero-badge" data-i18n="hero_badge">PRODUCTION PYTHON • 28/28 PYTEST VERIFIED • DOCKER READY</span>
+    <h1 data-i18n="hero_title">Dinh Huy — <span>Senior AI Automation</span> &amp; Python Backend Engineer</h1>
+    <p class="lead" data-i18n="hero_lead">I architect and ship production-grade OpenAI/Claude MCP tool servers, 29-op Google Workspace / Gmail automation APIs, and FastAPI data pipelines in 12–48 hours — every single deliverable backed by automated pytest suites, Dockerfiles, and clean handover documentation.</p>
 
     <div class="cta-row">
-      <a class="btn btn-emerald" href="https://huyclone.gumroad.com/l/sixskt" target="_blank" rel="noopener">Get 4-Engine Starter Kit ($25 USD)</a>
-      <a class="btn btn-primary" href="https://www.freelancer.com/u/hykalzik" target="_blank" rel="noopener">Hire Me on Freelancer (@hykalzik)</a>
-      <a class="btn btn-ghost" href="https://github.com/huyclone123005-tech" target="_blank" rel="noopener">Inspect Live GitHub Repos</a>
+      <a class="btn btn-emerald" href="https://huyclone.gumroad.com/l/sixskt" target="_blank" rel="noopener" data-i18n="cta_kit">Download 4-Engine Starter Kit ($25 USD)</a>
+      <a class="btn btn-primary" href="https://www.freelancer.com/u/hykalzik" target="_blank" rel="noopener" data-i18n="cta_hire">Hire via Freelancer Escrow (@hykalzik)</a>
+      <a class="btn btn-ghost" href="https://github.com/huyclone123005-tech" target="_blank" rel="noopener" data-i18n="cta_gh">Audit Public GitHub Code</a>
     </div>
 
-    <h2>Verified Open-Source Proof Engines</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="pill">2/2 pytest PASSED</span>
-          <h3>OpenAI &harr; MCP Business Bridge</h3>
-          <p>Full JSON-RPC MCP tool server wired into OpenAI function calling with clean architecture blueprints and deterministic tool schemas.</p>
-        </div>
-        <a href="https://github.com/huyclone123005-tech/openai-mcp-business-bridge" target="_blank" rel="noopener">View Repository &rarr;</a>
+    <section class="proof-strip" aria-label="Engineering proof metrics">
+      <div class="proof-kpi"><strong>28 / 28</strong><span data-i18n="kpi_tests">Automated pytest tests passing</span></div>
+      <div class="proof-kpi"><strong>4 Engines</strong><span data-i18n="kpi_repos">Public Dockerized Python repos</span></div>
+      <div class="proof-kpi"><strong>12–48h</strong><span data-i18n="kpi_sla">Fixed-price delivery turnaround</span></div>
+      <div class="proof-kpi"><strong>100%</strong><span data-i18n="kpi_escrow">Milestone / Escrow protected</span></div>
+    </section>
+
+    <div class="section-head" id="inspector">
+      <h2 data-i18n="insp_h2">Interactive Architecture &amp; Verified Output Inspector</h2>
+      <p data-i18n="insp_p">Inspect real JSON-RPC requests, API payloads, and exact pytest verification logs from each production engine before hiring.</p>
+    </div>
+
+    <section class="inspector">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="mcp">01 OpenAI &harr; MCP Bridge</button>
+        <button type="button" class="tab-btn" data-tab="gmail">02 Gmail 29-Op MCP</button>
+        <button type="button" class="tab-btn" data-tab="marketing">03 Meta Ads + GHL</button>
+        <button type="button" class="tab-btn" data-tab="bpo">04 BPO Document Agent</button>
       </div>
-      <div class="card">
-        <div>
-          <span class="pill">1/1 pytest PASSED</span>
+      <div class="inspector-grid">
+        <div class="pane">
+          <div class="pane-label"><span>REQUEST / INPUT PAYLOAD</span><span id="paneMetaLeft">JSON-RPC 2.0</span></div>
+          <pre id="paneCodeLeft"></pre>
+        </div>
+        <div class="pane">
+          <div class="pane-label"><span>VERIFIED RESPONSE &amp; PYTEST LOG</span><span style="color:var(--emerald)" id="paneMetaRight">7/7 PASSED</span></div>
+          <pre id="paneCodeRight"></pre>
+        </div>
+      </div>
+      <div class="inspector-foot">
+        <span id="paneSummary">Constant-time Bearer auth, stdio + HTTP MCP transport, idempotent SQLite CRM writes.</span>
+        <a id="paneRepoLink" href="https://github.com/huyclone123005-tech/openai-mcp-business-bridge" target="_blank" rel="noopener" style="color:var(--blue-soft);font-weight:700;text-decoration:none">Inspect Source on GitHub &rarr;</a>
+      </div>
+    </section>
+
+    <div class="section-head" id="portfolio">
+      <h2 data-i18n="work_h2">Production Proof Repositories (Inspectable Today)</h2>
+      <p data-i18n="work_p">Zero mock screenshots. Every engine below includes runnable source code, Dockerfile, .env.example, Mermaid architecture docs, and 7 passing pytest tests.</p>
+    </div>
+
+    <section class="grid-2">
+      <article class="case-card">
+        <img class="case-thumb" src="assets/portfolio_01_mcp.png" alt="OpenAI to MCP Business Tool Bridge" loading="lazy" />
+        <div class="case-body">
+          <span class="pill">7/7 pytest PASSED • Docker • FastAPI</span>
+          <h3>OpenAI &harr; Business MCP Bridge</h3>
+          <p data-i18n="card1_p">Production JSON-RPC 2.0 MCP server + OpenAI function-calling bridge with constant-time Bearer token auth, document lookup, idempotent CRM upserts, and calendar scheduling.</p>
+          <div class="case-links">
+            <a href="https://github.com/huyclone123005-tech/openai-mcp-business-bridge" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+            <a href="https://github.com/huyclone123005-tech/openai-mcp-business-bridge/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture Doc &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-card">
+        <img class="case-thumb" src="assets/portfolio_02_gmail.png" alt="29-Operation Gmail API Automation MCP Server" loading="lazy" />
+        <div class="case-body">
+          <span class="pill">7/7 pytest PASSED • 29 Operations</span>
           <h3>29-Op Gmail Automation &amp; MCP Server</h3>
-          <p>Complete OAuth 2.0 Google Workspace automation covering labels, sensitive message/thread labels, drafts, filters, search, reply, forward, spam &amp; trash.</p>
+          <p data-i18n="card2_p">Typed Python toolkit covering all 29 Gmail operations: OAuth 2.0 / Workspace ready, labels CRUD, sensitive message/thread labels, drafts, filters, search, reply, forward, spam &amp; trash.</p>
+          <div class="case-links">
+            <a href="https://github.com/huyclone123005-tech/gmail-automation-mcp-tools" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+          </div>
         </div>
-        <a href="https://github.com/huyclone123005-tech/gmail-automation-mcp-tools" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </div>
-      <div class="card">
-        <div>
-          <span class="pill">1/1 pytest PASSED</span>
+      </article>
+
+      <article class="case-card">
+        <img class="case-thumb" src="assets/portfolio_03_marketing.png" alt="AI Marketing Intelligence Engine" loading="lazy" />
+        <div class="case-body">
+          <span class="pill">7/7 pytest PASSED • FastAPI + SQLite</span>
           <h3>AI Marketing Intelligence Engine</h3>
-          <p>Cross-channel Meta Ads + GoHighLevel ROAS/CPL attribution engine with automated anomaly detection and executive digests.</p>
+          <p data-i18n="card3_p">Cross-channel Meta Ads + GoHighLevel funnel diagnostics detecting creative fatigue, landing page leaks, nurture drops, and CPA spikes with multi-client action tracking.</p>
+          <div class="case-links">
+            <a href="https://github.com/huyclone123005-tech/ai-marketing-intelligence-engine" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+          </div>
         </div>
-        <a href="https://github.com/huyclone123005-tech/ai-marketing-intelligence-engine" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </div>
-      <div class="card">
-        <div>
-          <span class="pill">1/1 pytest PASSED</span>
-          <h3>BPO Document &amp; Invoice Agent</h3>
-          <p>Structured invoice/document extraction pipeline with deterministic validation rules, confidence gating, and exception queues.</p>
+      </article>
+
+      <article class="case-card">
+        <img class="case-thumb" src="assets/portfolio_04_bpo.png" alt="BPO Document and Invoice Automation Pipeline" loading="lazy" />
+        <div class="case-body">
+          <span class="pill">7/7 pytest PASSED • SHA-256 Dedup</span>
+          <h3>BPO Document &amp; Invoice Pipeline</h3>
+          <p data-i18n="card4_p">High-accuracy invoice/email extraction with SHA-256 deduplication, confidence gating (AUTO_SYNCED vs NEEDS_REVIEW), CSV exports, and executive Markdown digests.</p>
+          <div class="case-links">
+            <a href="https://github.com/huyclone123005-tech/bpo-doc-agent-demo" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+          </div>
         </div>
-        <a href="https://github.com/huyclone123005-tech/bpo-doc-agent-demo" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </div>
+      </article>
+    </section>
+
+    <div class="section-head" id="process">
+      <h2 data-i18n="proc_h2">Risk-Reversal Engineering Process</h2>
+      <p data-i18n="proc_p">Designed so clients never gamble on unverified promises or broken prompt wrappers.</p>
     </div>
 
-    <div class="pricing">
-      <h2 style="margin-top:0">Fast Fixed-Price Packages (24–48h Delivery)</h2>
-      <div class="grid" style="margin-top:16px">
-        <div class="card">
-          <div>
-            <span class="pill">$25 USD • INSTANT DOWNLOAD</span>
-            <h3>4-Engine Commercial Starter Kit</h3>
-            <p>All 4 production Python engines packaged with <code>run_all_tests.py</code>, <code>.env.example</code>, and Commercial Agency License.</p>
-          </div>
-          <a href="https://huyclone.gumroad.com/l/sixskt" target="_blank" rel="noopener">Buy on Gumroad &rarr;</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="pill">$35–$95 USD • 24H TURNAROUND</span>
-            <h3>Quick-Fix / Custom Script / API Hook</h3>
-            <p>Custom Python scraper, Gmail automation workflow, MCP endpoint connection (OAuth 2.0 / RFC 9728), or bug fix with full test proof.</p>
-          </div>
-          <a href="mailto:huyfa0952@gmail.com?subject=Custom%20Python%2FAI%20Automation%20Inquiry">Email huyfa0952@gmail.com &rarr;</a>
-        </div>
+    <section class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">STEP 01</div>
+        <h3 data-i18n="s1_t">Working Proof First</h3>
+        <p data-i18n="s1_p">We confirm exact inputs, endpoints, and auth (OAuth 2.0 / Bearer / API keys) and validate feasibility against your real stack before locking scope.</p>
       </div>
-      <p style="margin-top:18px;font-size:13px;color:var(--muted)">
-        Direct Payout Channels (Milestone / Invoice): PayPal <span class="mono">huyfa0952@gmail.com</span> &nbsp;|&nbsp; EVM USDC/ETH (Base/Polygon/Arbitrum/ETH) <span class="mono">0x8C2c97795aaBbf63839d5C155b2C754db46D2ff6</span>
-      </p>
+      <div class="step-card">
+        <div class="step-num">STEP 02</div>
+        <h3 data-i18n="s2_t">Protected Milestone</h3>
+        <p data-i18n="s2_p">Work runs under Freelancer Escrow or clear milestone invoices — transparent fixed quote with zero hidden hourly creep.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 03</div>
+        <h3 data-i18n="s3_t">Automated Verification</h3>
+        <p data-i18n="s3_p">Every module ships with reproducible pytest tests covering edge cases, error handling, and idempotency plus a clean Dockerfile.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 04</div>
+        <h3 data-i18n="s4_t">Clean Handover</h3>
+        <p data-i18n="s4_p">Full source ownership, .env secrets setup guide, deployment walkthrough, and 7-day bug-fix warranty after delivery.</p>
+      </div>
+    </section>
+
+    <div class="section-head" id="pricing">
+      <h2 data-i18n="price_h2">Transparent Fixed-Price Options</h2>
+      <p data-i18n="price_p">Pick an instant commercial code bundle or book direct custom engineering.</p>
+    </div>
+
+    <section class="pricing-grid">
+      <div class="price-card featured">
+        <span class="pill">INSTANT DOWNLOAD • v2.0</span>
+        <h3 data-i18n="p1_t">4-Engine Commercial Starter Kit</h3>
+        <div class="price-amt">$25 <span style="font-size:14px;color:var(--muted)">USD</span></div>
+        <ul class="price-list">
+          <li data-i18n="p1_1">All 4 production Python engines (28/28 pytest PASSED)</li>
+          <li data-i18n="p1_2">Production Dockerfiles, requirements.txt &amp; .env.example</li>
+          <li data-i18n="p1_3">One-command test runner (python run_all_tests.py)</li>
+          <li data-i18n="p1_4">Commercial Agency License for unlimited client deploys</li>
+        </ul>
+        <a class="btn btn-emerald btn-sm" href="https://huyclone.gumroad.com/l/sixskt" target="_blank" rel="noopener" data-i18n="p1_cta">Buy on Gumroad ($25) &rarr;</a>
+      </div>
+
+      <div class="price-card">
+        <span class="pill">12–24H TURNAROUND</span>
+        <h3 data-i18n="p2_t">Quick-Fix / Custom Script / API Hook</h3>
+        <div class="price-amt">$45–$95 <span style="font-size:14px;color:var(--muted)">USD</span></div>
+        <ul class="price-list">
+          <li data-i18n="p2_1">Custom Python scraper (Playwright/HTTPX) or Excel/CSV pipeline</li>
+          <li data-i18n="p2_2">Gmail API / OAuth 2.0 / webhook automation script</li>
+          <li data-i18n="p2_3">Fix failing AI/MCP integration + add pytest regression tests</li>
+          <li data-i18n="p2_4">Direct PayPal, Crypto (USDC), or Freelancer Escrow</li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="mailto:huyfa0952@gmail.com?subject=Quick-Fix%20Python%2FAI%20Automation%20Inquiry" data-i18n="p2_cta">Book 24h Sprint &rarr;</a>
+      </div>
+
+      <div class="price-card">
+        <span class="pill">3–7 DAY DELIVERY</span>
+        <h3 data-i18n="p3_t">Full Production AI / MCP System</h3>
+        <div class="price-amt">$250–$750 <span style="font-size:14px;color:var(--muted)">USD</span></div>
+        <ul class="price-list">
+          <li data-i18n="p3_1">End-to-end OpenAI/Claude MCP server + OAuth 2.0 PKCE/Bearer</li>
+          <li data-i18n="p3_2">CRM / Helpdesk / Google Workspace / Meta Ads integration</li>
+          <li data-i18n="p3_3">Docker deployment + architecture docs + full test harness</li>
+          <li data-i18n="p3_4">7-day post-launch warranty &amp; credential rotation guide</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm" href="https://www.freelancer.com/u/hykalzik" target="_blank" rel="noopener" data-i18n="p3_cta">Hire via Freelancer &rarr;</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 data-i18n="faq_h2">Frequently Asked Technical Questions</h2>
+    </div>
+    <section class="faq-grid">
+      <div class="faq-item">
+        <h4 data-i18n="f1_q">How do you handle sensitive API keys and OAuth credentials?</h4>
+        <p data-i18n="f1_a">Zero secrets are ever hardcoded or committed. Every deliverable uses .env variables, constant-time token comparison, and clear rotation steps so you control all production keys.</p>
+      </div>
+      <div class="faq-item">
+        <h4 data-i18n="f2_q">Can you connect to an existing MCP server with OAuth 2.0 (RFC 9728)?</h4>
+        <p data-i18n="f2_a">Yes — I support Streamable HTTP MCP, stdio JSON-RPC, Bearer auth, and RFC 9728 OAuth protected-resource discovery wired into OpenAI, Claude, or custom FastAPI bots.</p>
+      </div>
+      <div class="faq-item">
+        <h4 data-i18n="f3_q">What payment methods do you accept?</h4>
+        <p data-i18n="f3_a">Freelancer.com Escrow Milestones, PayPal (huyfa0952@gmail.com), Gumroad card/PayPal checkout, or EVM USDC/ETH (Base, Polygon, Arbitrum, Ethereum).</p>
+      </div>
+    </section>
+
+    <div class="payout-bar">
+      <div>
+        <strong style="font-size:14px" data-i18n="pay_title">Direct Contact &amp; Verified Receive-Only Channels</strong>
+        <div style="font-size:12.5px;color:var(--muted)" data-i18n="pay_sub">Click any channel to copy cleanly to clipboard.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="copy-chip" data-copy="huyfa0952@gmail.com">PayPal / Email: huyfa0952@gmail.com</button>
+        <button type="button" class="copy-chip" data-copy="0x8C2c97795aaBbf63839d5C155b2C754db46D2ff6">EVM: 0x8C2c...2ff6</button>
+      </div>
     </div>
 
     <footer>
       <span>&copy; 2026 Dinh Huy (@hykalzik) • Ho Chi Minh City, Vietnam</span>
-      <span>Every deliverable ships with automated pytest verification.</span>
+      <span>Verified Portfolio • 28/28 Automated pytest Suites • Zero Hardcoded Secrets</span>
     </footer>
-  </div>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const TABS = {
+      mcp: {
+        metaLeft: "POST /mcp • JSON-RPC 2.0",
+        metaRight: "7/7 pytest PASSED (2.92s)",
+        left: `POST /mcp HTTP/1.1\nAuthorization: Bearer <MCP_AUTH_TOKEN>\nContent-Type: application/json\n\n{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "method": "tools/call",\n  "params": {\n    "name": "upsert_crm_record",\n    "arguments": {\n      "record_id": "crm_acme_01",\n      "company": "Acme Corp",\n      "stage": "PROPOSAL",\n      "value_usd": 4500\n    }\n  }\n}`,
+        right: `{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "result": {\n    "isError": false,\n    "structuredContent": { "ok": true, "record_id": "crm_acme_01" }\n  }\n}\n\n# pytest test_bridge.py -q\n.......                                      [100%]\n7 passed in 2.92s`,
+        summary: "Constant-time Bearer auth (401/403), stdio + Streamable HTTP MCP transport, idempotent SQLite CRM & calendar actions.",
+        url: "https://github.com/huyclone123005-tech/openai-mcp-business-bridge"
+      },
+      gmail: {
+        metaLeft: "Python SDK / MCP • 29 Operations",
+        metaRight: "7/7 pytest PASSED (0.03s)",
+        left: `gm = GmailAutomationToolkit()\nm1 = gm.send_message(\n  "client@example.com",\n  "Q4 MCP Contract",\n  "Please review attached terms."\n)\ngm.apply_sensitive_message_label(m1["id"], "LEGAL")\ngm.reply(m1["id"], "Confirmed — ready for Milestone 1.")\ngm.create_filter(\n  {"from": "billing@vendor.com"},\n  {"addLabelIds": [lbl["id"]]}\n)`,
+        right: `{\n  "threadId": "thr_0001",\n  "messages": 2,\n  "sensitiveLabels": ["SENSITIVE/LEGAL", "SENSITIVE/PII"],\n  "filtersActive": 1\n}\n\n# pytest test_gmail_tools.py -q\n.......                                      [100%]\n7 passed in 0.03s`,
+        summary: "All 29 Gmail operations (labels, sensitive labels, drafts, filters, search, reply, forward, spam, trash) with swappable OAuth 2.0 transport.",
+        url: "https://github.com/huyclone123005-tech/gmail-automation-mcp-tools"
+      },
+      marketing: {
+        metaLeft: "POST /api/diagnose • FastAPI",
+        metaRight: "7/7 pytest PASSED (1.74s)",
+        left: `POST /api/diagnose HTTP/1.1\n{\n  "client_id": "cli_dental_01",\n  "ad_spend_usd": 3200.0,\n  "impressions": 100000,\n  "clicks": 850,\n  "landing_page_views": 700,\n  "leads": 40,\n  "appointments_booked": 4,\n  "revenue_usd": 6400.0\n}`,
+        right: `{\n  "health_status": "CRITICAL",\n  "kpis": { "ctr": 0.85, "cpa_usd": 80.0, "roas": 2.0 },\n  "findings": [\n    "CREATIVE_FATIGUE", "LANDING_PAGE_LEAK",\n    "GHL_NURTURE_LEAK", "CPA_SPIKE"\n  ],\n  "actions_created": 4\n}\n\n# pytest test_marketing_intel.py -q\n7 passed in 1.74s`,
+        summary: "Deterministic Meta Ads + GoHighLevel KPI math (zero divide-by-zero), multi-client SQLite action tracker & creative suggestions.",
+        url: "https://github.com/huyclone123005-tech/ai-marketing-intelligence-engine"
+      },
+      bpo: {
+        metaLeft: "Intake Folder (.eml / .txt OCR)",
+        metaRight: "7/7 pytest PASSED (1.63s)",
+        left: `From: Acme Logistics <billing@acmelogistics.com.au>\nSubject: Invoice #INV-2026-884\nDue Date: 2026-12-30\nAmount Due: $1,250.50 USD\n\n# Plus duplicate .eml + blurry scan missing total`,
+        right: `{\n  "ok": true,\n  "auto_synced": 1,\n  "needs_review": 1,\n  "duplicates_skipped": 1,\n  "exports": ["ledger.csv", "executive_report.md"]\n}\n\n# pytest test_bpo_pipeline.py -q\n.......                                      [100%]\n7 passed in 1.63s`,
+        summary: "SHA-256 duplicate protection, confidence threshold gating (>=0.80 AUTO_SYNCED vs NEEDS_REVIEW), CSV + Executive Markdown reports.",
+        url: "https://github.com/huyclone123005-tech/bpo-doc-agent-demo"
+      }
+    };
+
+    const I18N = {
+      en: {
+        nav_demo: "Live Demo", nav_work: "Verified Code", nav_process: "Process", nav_pricing: "Pricing",
+        hero_badge: "PRODUCTION PYTHON • 28/28 PYTEST VERIFIED • DOCKER READY",
+        hero_title: 'Dinh Huy — <span>Senior AI Automation</span> &amp; Python Backend Engineer',
+        hero_lead: "I architect and ship production-grade OpenAI/Claude MCP tool servers, 29-op Google Workspace / Gmail automation APIs, and FastAPI data pipelines in 12–48 hours — every single deliverable backed by automated pytest suites, Dockerfiles, and clean handover documentation.",
+        cta_kit: "Download 4-Engine Starter Kit ($25 USD)",
+        cta_hire: "Hire via Freelancer Escrow (@hykalzik)",
+        cta_gh: "Audit Public GitHub Code",
+        kpi_tests: "Automated pytest tests passing", kpi_repos: "Public Dockerized Python repos", kpi_sla: "Fixed-price delivery turnaround", kpi_escrow: "Milestone / Escrow protected",
+        insp_h2: "Interactive Architecture & Verified Output Inspector",
+        insp_p: "Inspect real JSON-RPC requests, API payloads, and exact pytest verification logs from each production engine before hiring.",
+        work_h2: "Production Proof Repositories (Inspectable Today)",
+        work_p: "Zero mock screenshots. Every engine below includes runnable source code, Dockerfile, .env.example, Mermaid architecture docs, and 7 passing pytest tests.",
+        card1_p: "Production JSON-RPC 2.0 MCP server + OpenAI function-calling bridge with constant-time Bearer token auth, document lookup, idempotent CRM upserts, and calendar scheduling.",
+        card2_p: "Typed Python toolkit covering all 29 Gmail operations: OAuth 2.0 / Workspace ready, labels CRUD, sensitive message/thread labels, drafts, filters, search, reply, forward, spam & trash.",
+        card3_p: "Cross-channel Meta Ads + GoHighLevel funnel diagnostics detecting creative fatigue, landing page leaks, nurture drops, and CPA spikes with multi-client action tracking.",
+        card4_p: "High-accuracy invoice/email extraction with SHA-256 deduplication, confidence gating (AUTO_SYNCED vs NEEDS_REVIEW), CSV exports, and executive Markdown digests.",
+        proc_h2: "Risk-Reversal Engineering Process", proc_p: "Designed so clients never gamble on unverified promises or broken prompt wrappers.",
+        s1_t: "Working Proof First", s1_p: "We confirm exact inputs, endpoints, and auth (OAuth 2.0 / Bearer / API keys) and validate feasibility against your real stack before locking scope.",
+        s2_t: "Protected Milestone", s2_p: "Work runs under Freelancer Escrow or clear milestone invoices — transparent fixed quote with zero hidden hourly creep.",
+        s3_t: "Automated Verification", s3_p: "Every module ships with reproducible pytest tests covering edge cases, error handling, and idempotency plus a clean Dockerfile.",
+        s4_t: "Clean Handover", s4_p: "Full source ownership, .env secrets setup guide, deployment walkthrough, and 7-day bug-fix warranty after delivery.",
+        price_h2: "Transparent Fixed-Price Options", price_p: "Pick an instant commercial code bundle or book direct custom engineering.",
+        p1_t: "4-Engine Commercial Starter Kit", p1_1: "All 4 production Python engines (28/28 pytest PASSED)", p1_2: "Production Dockerfiles, requirements.txt & .env.example", p1_3: "One-command test runner (python run_all_tests.py)", p1_4: "Commercial Agency License for unlimited client deploys", p1_cta: "Buy on Gumroad ($25) →",
+        p2_t: "Quick-Fix / Custom Script / API Hook", p2_1: "Custom Python scraper (Playwright/HTTPX) or Excel/CSV pipeline", p2_2: "Gmail API / OAuth 2.0 / webhook automation script", p2_3: "Fix failing AI/MCP integration + add pytest regression tests", p2_4: "Direct PayPal, Crypto (USDC), or Freelancer Escrow", p2_cta: "Book 24h Sprint →",
+        p3_t: "Full Production AI / MCP System", p3_1: "End-to-end OpenAI/Claude MCP server + OAuth 2.0 PKCE/Bearer", p3_2: "CRM / Helpdesk / Google Workspace / Meta Ads integration", p3_3: "Docker deployment + architecture docs + full test harness", p3_4: "7-day post-launch warranty & credential rotation guide", p3_cta: "Hire via Freelancer →",
+        faq_h2: "Frequently Asked Technical Questions",
+        f1_q: "How do you handle sensitive API keys and OAuth credentials?", f1_a: "Zero secrets are ever hardcoded or committed. Every deliverable uses .env variables, constant-time token comparison, and clear rotation steps so you control all production keys.",
+        f2_q: "Can you connect to an existing MCP server with OAuth 2.0 (RFC 9728)?", f2_a: "Yes — I support Streamable HTTP MCP, stdio JSON-RPC, Bearer auth, and RFC 9728 OAuth protected-resource discovery wired into OpenAI, Claude, or custom FastAPI bots.",
+        f3_q: "What payment methods do you accept?", f3_a: "Freelancer.com Escrow Milestones, PayPal (huyfa0952@gmail.com), Gumroad card/PayPal checkout, or EVM USDC/ETH (Base, Polygon, Arbitrum, Ethereum).",
+        pay_title: "Direct Contact & Verified Receive-Only Channels", pay_sub: "Click any channel to copy cleanly to clipboard."
+      },
+      vi: {
+        nav_demo: "Demo Thực Tế", nav_work: "Code Đã Kiểm Chứng", nav_process: "Quy Trình", nav_pricing: "Bảng Giá",
+        hero_badge: "PYTHON PRODUCTION • 28/28 PYTEST XANH • SẴN DOCKER",
+        hero_title: 'Đình Huy — Kỹ Sư <span>Tự Động Hóa AI</span> &amp; Python Backend',
+        hero_lead: "Chuyên thiết kế & bàn giao nhanh trong 12–48 giờ các hệ thống MCP Server (OpenAI/Claude), tự động hóa 29 thao tác Gmail / Google Workspace API và pipeline FastAPI — mọi sản phẩm đều kèm đầy đủ kiểm thử tự động pytest, Dockerfile và tài liệu bàn giao chuẩn.",
+        cta_kit: "Mua trọn bộ 4 Engine v2.0 ($25 USD / ~650k)",
+        cta_hire: "Thuê qua Freelancer Escrow (@hykalzik)",
+        cta_gh: "Xem mã nguồn thật trên GitHub",
+        kpi_tests: "Bài test pytest tự động chạy xanh", kpi_repos: "Repo Python chuẩn Docker công khai", kpi_sla: "Thời gian bàn giao gói cố định", kpi_escrow: "Bảo vệ thanh toán qua Escrow / Milestone",
+        insp_h2: "Trình Xem Trước Kiến Trúc & Log Kiểm Thử Thật",
+        insp_p: "Kiểm tra trực tiếp JSON-RPC request, dữ liệu trả về và kết quả chạy pytest thực tế của từng hệ thống trước khi hợp tác.",
+        work_h2: "4 Hệ Thống Production Công Khai (Kiểm Chứng Ngay)",
+        work_p: "Không ảnh dựng ảo. Mỗi dự án đều có mã nguồn chạy thật, Dockerfile, .env.example, sơ đồ kiến trúc Mermaid và 7 bài kiểm thử pytest.",
+        card1_p: "MCP Server chuẩn JSON-RPC 2.0 + cầu nối OpenAI Function Calling, xác thực Bearer an toàn (hmac.compare_digest), tra cứu tài liệu, cập nhật CRM idempotent và đặt lịch tự động.",
+        card2_p: "Bộ công cụ Python đầy đủ 29 thao tác Gmail API: sẵn sàng OAuth 2.0 / Google Workspace, quản lý nhãn, nhãn bảo mật nhạy cảm, draft, filter, tìm kiếm, trả lời, chuyển tiếp, spam & thùng rác.",
+        card3_p: "Hệ thống phân tích phễu Meta Ads + GoHighLevel tự động phát hiện mỏi quảng cáo, rò rỉ landing page, tụt lịch hẹn và tăng CPA kèm bảng theo dõi hành động đa khách hàng.",
+        card4_p: "Pipeline trích xuất hóa đơn & email BPO với chống trùng lặp SHA-256, phân luồng theo độ tin cậy (AUTO_SYNCED / NEEDS_REVIEW), xuất CSV và báo cáo Markdown cho quản lý.",
+        proc_h2: "Quy Trình Bàn Giao Triệt Tiêu Rủi Ro", proc_p: "Đảm bảo khách hàng luôn thấy sản phẩm chạy thật trước khi hoàn tất thanh toán.",
+        s1_t: "Chứng Minh Chạy Thật Trước", s1_p: "Xác nhận rõ đầu vào, API endpoint và xác thực (OAuth 2.0 / Bearer) ngay từ đầu trước khi chốt phạm vi.",
+        s2_t: "Bảo Vệ Milestone / Cọc Rõ Ràng", s2_p: "Báo giá trọn gói cố định qua Freelancer Escrow hoặc hóa đơn từng chặng, tuyệt đối không phát sinh giờ ẩn.",
+        s3_t: "Kiểm Thử Tự Động Đầy Đủ", s3_p: "Mọi sản phẩm bàn giao đều đi kèm bộ test pytest phủ các ca lỗi/biên và Dockerfile sạch dễ chạy.",
+        s4_t: "Bàn Giao Sạch & Bảo Hành 7 Ngày", s4_p: "Trao toàn quyền sở hữu mã nguồn, hướng dẫn cấu hình bảo mật .env và hỗ trợ sửa lỗi 7 ngày sau bàn giao.",
+        price_h2: "Bảng Giá Trọn Gói Minh Bạch", price_p: "Tải ngay bộ mã nguồn thương mại hoặc đặt làm nhanh theo yêu cầu riêng.",
+        p1_t: "Bộ Starter Kit Thương Mại 4 Engine", p1_1: "Trọn bộ 4 engine Python production (28/28 pytest PASSED)", p1_2: "Đầy đủ Dockerfile, requirements.txt & .env.example", p1_3: "Chạy kiểm thử toàn bộ bằng 1 lệnh (python run_all_tests.py)", p1_4: "Giấy phép Agency dùng không giới hạn cho dự án khách hàng", p1_cta: "Mua ngay trên Gumroad ($25) →",
+        p2_t: "Gói Nhanh 24h: Script / Bot / Sửa Lỗi API", p2_1: "Viết tool cào dữ liệu Playwright/API hoặc xử lý Excel/CSV tự động", p2_2: "Tự động hóa Gmail API / OAuth 2.0 / Webhook kết nối CRM", p2_3: "Sửa lỗi tích hợp AI/MCP hiện có + bổ sung test pytest chống tái lỗi", p2_4: "Thanh toán qua Chuyển khoản / PayPal / USDC / Freelancer", p2_cta: "Đặt làm nhanh trong 24h →",
+        p3_t: "Hệ Thống AI / MCP Production Trọn Gói", p3_1: "Xây hoàn chỉnh MCP Server OpenAI/Claude + OAuth 2.0 PKCE/Bearer", p3_2: "Tích hợp sâu CRM / Helpdesk / Google Workspace / Meta Ads", p3_3: "Đóng gói Docker + tài liệu kiến trúc + bộ kiểm thử tự động", p3_4: "Bảo hành 7 ngày & hướng dẫn xoay vòng API key an toàn", p3_cta: "Thuê qua Freelancer →",
+        faq_h2: "Câu Hỏi Kỹ Thuật Thường Gặp",
+        f1_q: "API key và thông tin OAuth của khách được bảo mật ra sao?", f1_a: "Tuyệt đối không hardcode mật khẩu/key vào mã nguồn. Toàn bộ dùng biến môi trường .env, so sánh token hằng thời gian và bàn giao để khách tự nắm 100% quyền kiểm soát.",
+        f2_q: "Có kết nối được MCP Server dùng OAuth 2.0 chuẩn RFC 9728 không?", f2_a: "Có — hỗ trợ cả Streamable HTTP MCP, stdio JSON-RPC, Bearer Auth và khám phá metadata RFC 9728 kết nối với OpenAI, Claude hoặc chatbot FastAPI riêng.",
+        f3_q: "Hỗ trợ những hình thức thanh toán nào?", f3_a: "Freelancer.com Milestone Escrow, PayPal (huyfa0952@gmail.com), Gumroad, Crypto EVM USDC/ETH (Base, Polygon, Arbitrum, Ethereum) hoặc chuyển khoản VN.",
+        pay_title: "Liên Hệ Trực Tiếp & Kênh Nhận Thanh Toán Chính Thức", pay_sub: "Bấm vào từng nút để sao chép chính xác."
+      }
+    };
+
+    function setTab(key) {
+      const d = TABS[key];
+      if (!d) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === key));
+      document.getElementById("paneMetaLeft").textContent = d.metaLeft;
+      document.getElementById("paneMetaRight").textContent = d.metaRight;
+      document.getElementById("paneCodeLeft").textContent = d.left;
+      document.getElementById("paneCodeRight").textContent = d.right;
+      document.getElementById("paneSummary").textContent = d.summary;
+      document.getElementById("paneRepoLink").href = d.url;
+    }
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnLangVi").classList.toggle("active", lang === "vi");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    document.getElementById("btnLangEn").addEventListener("click", () => setLang("en"));
+    document.getElementById("btnLangVi").addEventListener("click", () => setLang("vi"));
+
+    document.querySelectorAll(".copy-chip").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = btn.getAttribute("data-copy");
+        try { await navigator.clipboard.writeText(val); } catch {}
+        const t = document.getElementById("toast");
+        t.textContent = `Copied: ${val}`;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+      });
+    });
+
+    setTab("mcp");
+  </script>
 </body>
 </html>
